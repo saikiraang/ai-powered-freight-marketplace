@@ -1,0 +1,321 @@
+{
+  "agent_decisions_log": {
+    "row_count": 10,
+    "columns": {
+      "log_id": "integer",
+      "order_id": "bigint",
+      "agent_name": "character varying",
+      "agent_version": "character varying",
+      "decision_type": "character varying",
+      "decision_result": "character varying",
+      "decision_value": "character varying",
+      "reasoning_method": "character varying",
+      "reasoning_text": "text",
+      "confidence": "numeric",
+      "alternatives_considered": "jsonb",
+      "processing_time_ms": "integer",
+      "timestamp": "timestamp with time zone"
+    }
+  },
+  "agent_performance_summary": {
+    "row_count": 3,
+    "columns": {
+      "agent_name": "character varying",
+      "decision_type": "character varying",
+      "total_decisions": "bigint",
+      "avg_confidence": "numeric",
+      "avg_processing_ms": "numeric",
+      "approved_count": "bigint",
+      "rejected_count": "bigint"
+    }
+  },
+  "carrier_performance": {
+    "row_count": 29,
+    "columns": {
+      "performance_id": "integer",
+      "carrier": "character varying",
+      "mode": "character varying",
+      "origin_port": "character varying",
+      "destination_port": "character varying",
+      "service_level": "character varying",
+      "total_orders": "integer",
+      "on_time_orders": "integer",
+      "on_time_rate": "numeric",
+      "avg_freight_rate": "numeric",
+      "avg_tpt": "numeric",
+      "last_updated": "timestamp with time zone"
+    }
+  },
+  "carriers": {
+    "row_count": 10,
+    "columns": {
+      "carrier_code": "character varying",
+      "carrier_name": "character varying",
+      "carrier_type": "character varying",
+      "is_active": "boolean",
+      "created_at": "timestamp with time zone"
+    }
+  },
+  "consolidation_groups": {
+    "row_count": 2,
+    "columns": {
+      "consolidation_group_id": "character varying",
+      "customer": "character varying",
+      "destination_port": "character varying",
+      "service_level": "character varying",
+      "mode": "character varying",
+      "total_orders": "integer",
+      "total_weight": "numeric",
+      "total_volume": "numeric",
+      "standalone_cost": "numeric",
+      "consolidated_cost": "numeric",
+      "savings": "numeric",
+      "savings_percentage": "numeric",
+      "decision_method": "character varying",
+      "decision_reasoning": "text",
+      "llm_confidence": "numeric",
+      "status": "character varying",
+      "created_at": "timestamp with time zone",
+      "executed_at": "timestamp with time zone",
+      "shipped_at": "timestamp with time zone",
+      "delivered_at": "timestamp with time zone"
+    }
+  },
+  "customer_plant_affinity": {
+    "row_count": 63,
+    "columns": {
+      "affinity_id": "integer",
+      "customer": "character varying",
+      "plant_code": "character varying",
+      "total_orders": "integer",
+      "successful_orders": "integer",
+      "success_rate": "numeric",
+      "avg_delivery_days": "numeric",
+      "avg_cost": "numeric",
+      "affinity_score": "numeric",
+      "preferred_plant": "boolean",
+      "last_order_date": "date",
+      "last_updated": "timestamp with time zone"
+    }
+  },
+  "freight_rates": {
+    "row_count": 1258,
+    "columns": {
+      "rate_id": "integer",
+      "carrier": "character varying",
+      "orig_port_cd": "character varying",
+      "dest_port_cd": "character varying",
+      "minm_wgh_qty": "numeric",
+      "max_wgh_qty": "numeric",
+      "svc_cd": "character varying",
+      "minimum_cost": "numeric",
+      "rate": "numeric",
+      "mode_dsc": "character varying",
+      "tpt_day_cnt": "integer",
+      "carrier_type": "character varying",
+      "created_at": "timestamp with time zone"
+    }
+  },
+  "ml_model_accuracy": {
+    "row_count": 0,
+    "columns": {
+      "model_name": "character varying",
+      "prediction_type": "character varying",
+      "total_predictions": "bigint",
+      "validated_predictions": "bigint",
+      "avg_error": "numeric",
+      "avg_confidence": "numeric"
+    }
+  },
+  "ml_predictions": {
+    "row_count": 0,
+    "columns": {
+      "prediction_id": "integer",
+      "order_id": "bigint",
+      "prediction_type": "character varying",
+      "predicted_value": "numeric",
+      "confidence_lower": "numeric",
+      "confidence_upper": "numeric",
+      "prediction_confidence": "numeric",
+      "model_name": "character varying",
+      "model_version": "character varying",
+      "features_used": "jsonb",
+      "actual_value": "numeric",
+      "prediction_error": "numeric",
+      "prediction_timestamp": "timestamp with time zone"
+    }
+  },
+  "order_performance_dashboard": {
+    "row_count": 79,
+    "columns": {
+      "plant_code": "character varying",
+      "carrier": "character varying",
+      "mode": "character varying",
+      "total_orders": "bigint",
+      "avg_tpt": "numeric",
+      "avg_freight_cost": "numeric",
+      "avg_landed_cost": "numeric",
+      "late_orders": "bigint",
+      "on_time_pct": "numeric"
+    }
+  },
+  "orders": {
+    "row_count": 9222,
+    "columns": {
+      "order_id": "bigint",
+      "order_date": "timestamp with time zone",
+      "customer": "character varying",
+      "product_id": "integer",
+      "plant_code": "character varying",
+      "origin_port": "character varying",
+      "destination_port": "character varying",
+      "carrier": "character varying",
+      "mode": "character varying",
+      "service_level": "character varying",
+      "unit_quantity": "integer",
+      "weight": "numeric",
+      "tpt": "integer",
+      "ship_ahead_day_count": "integer",
+      "ship_late_day_count": "integer",
+      "storage_cost_per_unit": "numeric",
+      "total_storage_cost": "numeric",
+      "total_freight_cost": "numeric",
+      "total_landed_cost": "numeric",
+      "currency": "character varying",
+      "promised_delivery_date": "timestamp with time zone",
+      "actual_delivery_date": "timestamp with time zone",
+      "status": "character varying",
+      "predicted_freight_cost": "numeric",
+      "predicted_tpt": "numeric",
+      "predicted_delay_probability": "numeric",
+      "risk_score": "numeric",
+      "risk_bucket": "character varying",
+      "ml_assessment_date": "timestamp with time zone",
+      "plant_selected_by": "character varying",
+      "plant_selection_reason": "text",
+      "routing_optimization_applied": "boolean",
+      "created_at": "timestamp with time zone",
+      "updated_at": "timestamp with time zone",
+      "consolidation_group_id": "character varying",
+      "product_priority": "character varying",
+      "consolidation_decision": "character varying",
+      "consolidation_agent_confidence": "numeric",
+      "deleted_at": "timestamp with time zone",
+      "deleted_by": "character varying",
+      "fragile": "boolean",
+      "temperature_controlled": "boolean"
+    }
+  },
+  "plant_capacity": {
+    "row_count": 19,
+    "columns": {
+      "plant_code": "character varying",
+      "plant_name": "character varying",
+      "max_daily_capacity": "integer",
+      "max_weight_capacity": "numeric",
+      "current_pending_orders": "integer",
+      "current_total_weight": "numeric",
+      "overall_utilization": "numeric",
+      "capacity_status": "character varying",
+      "last_updated": "timestamp with time zone"
+    }
+  },
+  "plant_overview": {
+    "row_count": 7,
+    "columns": {
+      "plant_code": "character varying",
+      "plant_name": "character varying",
+      "plant_region": "character varying",
+      "storage_cost": "numeric",
+      "max_daily_capacity": "integer",
+      "current_pending_orders": "integer",
+      "overall_utilization": "numeric",
+      "capacity_status": "character varying",
+      "total_products": "bigint",
+      "total_ports": "bigint"
+    }
+  },
+  "plant_performance": {
+    "row_count": 12,
+    "columns": {
+      "performance_id": "integer",
+      "plant_code": "character varying",
+      "origin_port": "character varying",
+      "destination_port": "character varying",
+      "mode": "character varying",
+      "total_orders": "integer",
+      "successful_orders": "integer",
+      "on_time_rate": "numeric",
+      "avg_cost": "numeric",
+      "avg_tpt": "numeric",
+      "std_tpt": "numeric",
+      "last_updated": "timestamp with time zone"
+    }
+  },
+  "plant_ports": {
+    "row_count": 22,
+    "columns": {
+      "id": "integer",
+      "plant_code": "character varying",
+      "port": "character varying",
+      "created_at": "timestamp with time zone"
+    }
+  },
+  "plants": {
+    "row_count": 7,
+    "columns": {
+      "plant_code": "character varying",
+      "plant_name": "character varying",
+      "plant_region": "character varying",
+      "country_code": "character varying",
+      "timezone": "character varying",
+      "is_active": "boolean",
+      "created_at": "timestamp with time zone"
+    }
+  },
+  "ports": {
+    "row_count": 4,
+    "columns": {
+      "port_code": "character varying",
+      "port_name": "character varying",
+      "country_code": "character varying",
+      "port_type": "character varying",
+      "is_active": "boolean",
+      "created_at": "timestamp with time zone"
+    }
+  },
+  "products_per_plant": {
+    "row_count": 2036,
+    "columns": {
+      "id": "integer",
+      "plant_code": "character varying",
+      "product_id": "integer",
+      "created_at": "timestamp with time zone"
+    }
+  },
+  "vmi_customers": {
+    "row_count": 14,
+    "columns": {
+      "id": "integer",
+      "plant_code": "character varying",
+      "customer": "character varying",
+      "created_at": "timestamp with time zone"
+    }
+  },
+  "warehouse_capacities": {
+    "row_count": 19,
+    "columns": {
+      "plant_code": "character varying",
+      "daily_capacity": "integer",
+      "created_at": "timestamp with time zone"
+    }
+  },
+  "warehouse_costs": {
+    "row_count": 19,
+    "columns": {
+      "plant_code": "character varying",
+      "cost_per_unit": "numeric",
+      "created_at": "timestamp with time zone"
+    }
+  }
+}

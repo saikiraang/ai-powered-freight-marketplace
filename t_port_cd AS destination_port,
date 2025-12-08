@@ -1,0 +1,23 @@
+                                          Table "public.freight_rates"
+    Column    |           Type           | Collation | Nullable |                    Default                     
+--------------+--------------------------+-----------+----------+------------------------------------------------
+ rate_id      | integer                  |           | not null | nextval('freight_rates_rate_id_seq'::regclass)
+ carrier      | character varying(50)    |           | not null | 
+ orig_port_cd | character varying(20)    |           | not null | 
+ dest_port_cd | character varying(20)    |           | not null | 
+ minm_wgh_qty | numeric(10,2)            |           |          | 
+ max_wgh_qty  | numeric(10,2)            |           |          | 
+ svc_cd       | character varying(20)    |           |          | 
+ minimum_cost | numeric(10,2)            |           |          | 
+ rate         | numeric(10,4)            |           |          | 
+ mode_dsc     | character varying(20)    |           |          | 
+ tpt_day_cnt  | integer                  |           |          | 
+ carrier_type | character varying(50)    |           |          | 
+ created_at   | timestamp with time zone |           |          | now()
+Indexes:
+    "freight_rates_pkey" PRIMARY KEY, btree (rate_id)
+    "freight_rates_carrier_orig_port_cd_dest_port_cd_minm_wgh_qt_key" UNIQUE CONSTRAINT, btree (carrier, orig_port_cd, dest_port_cd, minm_wgh_qty, max_wgh_qty, svc_cd)
+    "idx_freight_carrier" btree (carrier)
+    "idx_freight_mode" btree (mode_dsc)
+    "idx_freight_route" btree (orig_port_cd, dest_port_cd)
+

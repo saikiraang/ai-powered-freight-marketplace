@@ -20,8 +20,8 @@ class Settings(BaseSettings):
     DB_HOST: str = "localhost"
     DB_PORT: int = 5432
     DB_NAME: str = "supply_chain"
-    DB_USER: str = "postgres"
-    DB_PASSWORD: str = "postgres"
+    DB_USER: str = "supply_chain_user"
+    DB_PASSWORD: str = "123231"
     
     # ========== OpenAI API Configuration ==========
     OPENAI_API_KEY: str = ""
