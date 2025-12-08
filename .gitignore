@@ -1,0 +1,99 @@
+# ------------------------------
+# PYTHON VIRTUAL ENVIRONMENTS
+# ------------------------------
+.venv/
+env/
+venv/
+
+# ------------------------------
+# ENVIRONMENT / SECRETS
+# ------------------------------
+.env
+.env.*
+*.env
+secret_*.json
+
+# ------------------------------
+# PYTHON CACHE FILES
+# ------------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.pickle
+
+# ------------------------------
+# LOG FILES
+# ------------------------------
+*.log
+logs/
+
+# ------------------------------
+# DATA FILES (RAW / INTERMEDIATE / LARGE)
+# ------------------------------
+data/raw/
+data/interim/
+data/temp/
+data/tmp/
+*.csv~
+*.backup.csv
+
+# Allow only the final processed CSVs if needed:
+# !data/processed/features_engineered.csv
+
+# ------------------------------
+# MODEL ARTIFACTS
+# ------------------------------
+models/
+checkpoints/
+*.h5
+*.pt
+*.pth
+*.onnx
+*.joblib
+*.bin
+
+# HuggingFace models/cache
+huggingface/
+~/.cache/huggingface/
+~/.cache/torch/
+
+# ------------------------------
+# NOTEBOOK CHECKPOINTS
+# ------------------------------
+.ipynb_checkpoints/
+
+# ------------------------------
+# IDE / EDITOR CONFIG FILES
+# ------------------------------
+.vscode/
+.idea/
+*.code-workspace
+
+# ------------------------------
+# BUILD / DIST FILES
+# ------------------------------
+build/
+dist/
+*.egg-info/
+
+# ------------------------------
+# AUTO-GENERATED FILES
+# ------------------------------
+.DS_Store
+Thumbs.db
+
+# ------------------------------
+# LANGCHAIN / AGENTIC AI ARTIFACTS
+# ------------------------------
+vectorstores/
+chroma/
+faiss_index/
+langchain.db
+
+# ------------------------------
+# DOCKER (if used later)
+# ------------------------------
+*.pid
+docker/volumes/
